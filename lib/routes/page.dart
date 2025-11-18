@@ -1,11 +1,13 @@
 import 'package:get/get_navigation/src/routes/get_route.dart';
 import 'package:pas_mobile_11pplg1_31/page/bottomnav_page.dart';
+import 'package:pas_mobile_11pplg1_31/page/favorite_page.dart';
 import 'package:pas_mobile_11pplg1_31/page/login_page.dart';
 import 'package:pas_mobile_11pplg1_31/page/product_page.dart';
 import 'package:pas_mobile_11pplg1_31/page/profile_page.dart';
 import 'package:pas_mobile_11pplg1_31/page/register_page.dart';
 import 'package:pas_mobile_11pplg1_31/page/splashscreen_page.dart';
 import 'package:pas_mobile_11pplg1_31/routes/routes.dart';
+import 'package:get/get.dart';
 
 class AppPage{
   static final pages = [
@@ -41,7 +43,7 @@ class AppPage{
     ),
     GetPage(
     name: AppRoutes.favorite, 
-    page: () => SplashscreenPage(), 
+    page: () => FavoritePage(), 
   
     ),
 

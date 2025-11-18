@@ -14,7 +14,6 @@ class BottomNavPage extends StatelessWidget {
     ProductPage(),
     FavoritePage(),
     ProfilePage(),
-    
   ];
 
   @override
@@ -24,10 +23,23 @@ class BottomNavPage extends StatelessWidget {
           bottomNavigationBar: BottomNavigationBar(
             currentIndex: navController.currentIndex.value,
             onTap: navController.changePage,
-            items: [
-              BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
-              BottomNavigationBarItem(icon: Icon(Icons.history), label: "History"),
-              BottomNavigationBarItem(icon: Icon(Icons.person), label: "Profile"),
+            selectedItemColor: Colors.blue,
+            unselectedItemColor: Colors.grey,
+            backgroundColor: Colors.white,
+            type: BottomNavigationBarType.fixed,
+            items: const [
+              BottomNavigationBarItem(
+                icon: Icon(Icons.shopping_cart_checkout_outlined),
+                label: "Product",
+              ),
+              BottomNavigationBarItem(
+                icon: Icon(Icons.favorite),
+                label: "Favorite",
+              ),
+              BottomNavigationBarItem(
+                icon: Icon(Icons.person),
+                label: "Profile",
+              ),
             ],
           ),
         ));

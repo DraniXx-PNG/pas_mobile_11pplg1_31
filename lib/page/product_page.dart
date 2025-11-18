@@ -33,7 +33,7 @@ class ProductPage extends StatelessWidget {
               title: Text(product.title.toString()),
               subtitle: Text("\$${product.price.toString()}"),
                trailing: IconButton(
-                  icon: const Icon(Icons.add_box_outlined, color: Colors.red),
+                  icon: const Icon(Icons.bookmark_add_outlined, color: Colors.red),
                   onPressed: () {
                     controllerFav.addToFavorite(product);
                     Get.snackbar(

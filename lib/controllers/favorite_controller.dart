@@ -24,4 +24,9 @@ Future<void> addToFavorite(ProductModel product) async {
       await dbHelper.insertFavorite(product); 
     }
   }
+Future<void> removeFavorite(int id) async {
+  favoriteProducts.removeWhere((p) => p.id == id);
+  await dbHelper.removeFavorite(id);
+}
+
 }

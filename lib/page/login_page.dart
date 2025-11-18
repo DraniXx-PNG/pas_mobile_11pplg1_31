@@ -4,7 +4,6 @@ import 'package:pas_mobile_11pplg1_31/controllers/auth_controller.dart';
 import 'package:pas_mobile_11pplg1_31/page/register_page.dart';
 import 'package:pas_mobile_11pplg1_31/widget/widget_button.dart';
 
-
 class LoginPage extends StatelessWidget {
   LoginPage({super.key});
 
@@ -13,83 +12,114 @@ class LoginPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Login Page")),
-      body: Container(
-        margin: const EdgeInsets.all(10),
+      backgroundColor: Colors.white, 
+      appBar: AppBar(
+        backgroundColor: Colors.blue,
+        title: const Text("Login Page", style: TextStyle(color: Colors.white)),
+        centerTitle: true,
+      ),
+
+      body: Padding(
+        padding: const EdgeInsets.all(20),
         child: SingleChildScrollView(
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
+
               const Text(
-                "Welcome to our first app",
+                "Welcome to our shop app",
                 style: TextStyle(
-                  fontSize: 15,
+                  fontSize: 17,
                   color: Colors.blueGrey,
                   fontWeight: FontWeight.bold,
                 ),
               ),
 
-              Center(
-                child: Image.asset(
-                  'aset/image/sae.jpg',
-                  width: 100,
-                  height: 100,
-                ),
+              const SizedBox(height: 20),
+
+              // Gambar Cart
+              Image.asset(
+                'assets/images/cart.png',
+                width: 130,
+                height: 130,
+              ),
+
+              const SizedBox(height: 20),
+
+              const Align(
+                alignment: Alignment.centerLeft,
+                child: Text("Please enter your username and password"),
               ),
 
               const SizedBox(height: 10),
-              const Text("Please enter your username and password"),
 
-              const SizedBox(height: 10),
               TextField(
                 controller: controller.username,
-                decoration: const InputDecoration(
-                  border: OutlineInputBorder(),
+                decoration: InputDecoration(
+                  border: OutlineInputBorder(
+                    borderSide: BorderSide(color: Colors.blue),
+                  ),
                   labelText: 'Username',
                 ),
               ),
 
               const SizedBox(height: 10),
+
               TextField(
                 controller: controller.password,
                 obscureText: true,
-                decoration: const InputDecoration(
-                  border: OutlineInputBorder(),
+                decoration: InputDecoration(
+                  border: OutlineInputBorder(
+                    borderSide: BorderSide(color: Colors.blue),
+                  ),
                   labelText: 'Password',
                 ),
               ),
 
-              const SizedBox(height: 10),
+              const SizedBox(height: 20),
 
-              Center(
+              SizedBox(
+                width: double.infinity,
                 child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.blue,
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                  ),
                   onPressed: () {
-                    controller.login(); 
+                    controller.login();
                   },
-                  child: const Text("Login"),
+                  child: const Text(
+                    "Login",
+                    style: TextStyle(fontSize: 16, color: Colors.white),
+                  ),
                 ),
               ),
 
-              const SizedBox(height: 10),
+              const SizedBox(height: 15),
 
-              Center(
+              SizedBox(
+                width: double.infinity,
                 child: CustomButton(
                   text: "Register",
                   textColor: Colors.black,
                   onPressed: () {
-                    print("Ini Register");
+                    Get.to(() => RegisterPage());
                   },
                 ),
               ),
 
-              Center(
-                child: TextButton(
-                  onPressed: () {
-                    Get.to(() => RegisterPage());
-                  },
-                  child: const Text("Belum punya akun? Register di sini"),
+              const SizedBox(height: 10),
+
+              TextButton(
+                onPressed: () {
+                  Get.to(() => RegisterPage());
+                },
+                child: const Text(
+                  "Belum punya akun? Register di sini",
+                  style: TextStyle(color: Colors.blue),
                 ),
               ),
+
             ],
           ),
         ),
