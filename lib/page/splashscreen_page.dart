@@ -6,11 +6,39 @@ class SplashscreenPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
- body: Center(
-      child: Container(
-        child: Text("Ini SplashScreen"),
+      backgroundColor: Colors.white, 
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+
+        
+            Image.asset(
+              'assets/images/cart.png', 
+              width: 180,
+              height: 180,
+            ),
+
+            const SizedBox(height: 20),
+
+            const Text(
+              "Belanja App",
+              style: TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+                color: Colors.blue,
+              ),
+            ),
+
+            const SizedBox(height: 10),
+
+            const Text(
+              "Loading...",
+              style: TextStyle(fontSize: 14, color: Colors.grey),
+            ),
+          ],
+        ),
       ),
- )
     );
   }
 }
